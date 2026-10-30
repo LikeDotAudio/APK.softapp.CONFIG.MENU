@@ -26,9 +26,8 @@ CONFIG.MENU is a launcher alias. It puts an entry called "Config Menu" in the AP
   checkout on 2026-10-30 references `/assets/index-CptXlBhs.js`, which answers 404 at
   `https://apk.audio/assets/…`; the copy live on apk.audio was built with `./assets/…` and loads.
   An image built from this checkout would ship a page with no script.
-- **The launcher manifest is the wrong half.** The file carries `app` (`display.json:5`), which the
-  project-app walker ignores for a folder under Softapps; it needs `entry` and `tech`
-  (`PODS/POD.THIN/WEB.OsApi/SRC/server.py:2757`). The folder is still found, because `index.html`
+- **The launcher manifest is the wrong half.** The file carries `app` (`display.json:5`), now the
+  portal path `APK:Softapps/SCANALYZER_SUITE/CONFIG.MENU/index.html`, but no `entry`, `tech` or stage. The folder is found, because `index.html`
   is an entry marker (`server.py:3815`), but it has no stage, so it is unfiled in the launcher
   (`stage: null` in `PODS/POD.THIN/OS/system/project-apps.json`).
 - **The icon is a link glyph.** `display.json:3` is 🔗, the same as the other alias, so the two

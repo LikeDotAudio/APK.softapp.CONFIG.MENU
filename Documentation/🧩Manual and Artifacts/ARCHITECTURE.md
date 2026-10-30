@@ -9,8 +9,8 @@ The OS launcher finds the folder through WEB.OsApi's `project_apps()`, which wal
 "Config Menu", 🔗, with no stage. Its URL is
 `/repo/PODS/POD.THIN/Softapps/SCANALYZER_SUITE/CONFIG.MENU/index.html` (`server.py:3838`); the Launch Pad
 mounts it in an iframe (`PODS/POD.THIN/OS/Apps/Project/mount-project-app/mount-project-app.js:18`),
-and the iframe follows the redirect. There is no `route` key; `app` is `index.html` and is not
-read.
+and the iframe follows the redirect. There is no `route` key; `app` is the portal path
+`APK:Softapps/SCANALYZER_SUITE/CONFIG.MENU/index.html`, the same page, which `place_app` carries and the Launch Pad frames.
 
 To open it on its own, browse to `/APK:Softapps/SCANALYZER_SUITE/CONFIG.MENU/index.html` on web-static or
 on the Storage-Portal at :8080. It goes straight on to
