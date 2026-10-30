@@ -9,8 +9,10 @@ The OS launcher finds the folder through WEB.OsApi's `project_apps()`, which wal
 "Config Menu", 🔗, with no stage. Its URL is
 `/repo/PODS/POD.THIN/Softapps/SCANALYZER_SUITE/CONFIG.MENU/index.html` (`server.py:3838`); the Launch Pad
 mounts it in an iframe (`PODS/POD.THIN/OS/Apps/Project/mount-project-app/mount-project-app.js:18`),
-and the iframe follows the redirect. There is no `route` key; `app` is the portal path
-`APK:Softapps/SCANALYZER_SUITE/CONFIG.MENU/index.html`, the same page, which `place_app` carries and the Launch Pad frames.
+but `display.json` carries `route` `#/scanalyzer` (PLAN-3415.01), so `OS.launchApp`
+(`PODS/POD.THIN/OS/Window Manager/launch-app/launch-app.js`) opens the OS window `PODS/POD.THIN/OS/Scanalyzer/`
+instead, which frames the same Scanalyzer build. The redirect page is what a direct link (the
+standalone Softapps launcher's card) opens.
 
 To open it on its own, browse to `/APK:Softapps/SCANALYZER_SUITE/CONFIG.MENU/index.html` on web-static or
 on the Storage-Portal at :8080. It goes straight on to
@@ -20,7 +22,7 @@ on the Storage-Portal at :8080. It goes straight on to
 
 | Part | File | What it holds |
 | :-- | :-- | :-- |
-| Manifest | `display.json` | `name` "Config Menu", `icon` 🔗, `description` "Alias launching Scanalyzer.Like.audio", `app`. |
+| Manifest | `display.json` | `name` "Config Menu", `icon` 🔗, `description` "Alias launching Scanalyzer.Like.audio", `route` `#/scanalyzer`. |
 | Redirect | `index.html` | A zero-second meta refresh to `../SCANALYZER.Like.audio/Web_Front/dist/index.html` (`index.html:4`), titled "Redirecting to CONFIG.MENU". |
 
 ## Data flow
