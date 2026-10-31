@@ -1,6 +1,0 @@
-{
-  "name": "Config Menu",
-  "icon": "\ud83d\udd17",
-  "description": "Alias launching Scanalyzer.Like.audio",
-  "route": "#/scanalyzer"
-}
