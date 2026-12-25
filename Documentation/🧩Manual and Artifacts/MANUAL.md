@@ -1,7 +1,7 @@
 # CONFIG.MENU user manual
 
 ## Purpose
-This repository is a pointer. It held a launcher tile named **Config Menu**. The tile was retired on 2026-10-30.
+This repository is a pointer. It held a launcher tile named **Config Menu**. The retirement date of the tile is 2026-10-30.
 No program runs from this repository.
 
 ## Before you start
